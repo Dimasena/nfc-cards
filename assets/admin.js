@@ -71,7 +71,7 @@
     if (!res.ok) {
       const err = new Error(
         res.status === 401 ? 'Токен недействителен или истёк. Создайте новый.'
-        : res.status === 403 || res.status === 404 ? 'Нет доступа. У токена должен быть доступ к репозиторию ' + CFG.repo + ' с правом Contents: Read and write.'
+        : res.status === 403 || res.status === 404 ? 'Нет доступа к репозиторию ' + CFG.repo + '. Нужен классический токен с галочкой public_repo, и приглашение в репозиторий должно быть принято.'
         : res.status === 409 || res.status === 422 ? 'Конфликт при сохранении. Попробуйте ещё раз.'
         : 'Ошибка GitHub (' + res.status + ')');
       err.status = res.status;

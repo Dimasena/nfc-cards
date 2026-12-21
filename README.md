@@ -16,13 +16,14 @@
 
 Админ-панель сохраняет визитки прямо в этот репозиторий, поэтому для входа нужен токен:
 
-1. Откройте https://github.com/settings/personal-access-tokens/new
-2. **Token name:** `NFC визитки`. **Expiration:** выберите срок, например 1 год.
-3. **Repository access:** выберите *Only select repositories*, затем **nfc-cards**.
-4. **Permissions → Repository permissions → Contents:** выберите **Read and write**.
-5. Нажмите **Generate token**, скопируйте токен и вставьте его на странице входа в админ-панель.
+1. Примите приглашение в репозиторий: https://github.com/Dimasena/nfc-cards/invitations
+2. Откройте https://github.com/settings/tokens/new?scopes=public_repo&description=NFC%20визитки (галочка **public_repo** там уже стоит).
+3. **Expiration:** выберите срок, например *No expiration* или 1 год.
+4. Нажмите **Generate token**, скопируйте токен (начинается с `ghp_`) и вставьте его на странице входа в админ-панель.
 
-Токен хранится только в браузере на этом устройстве. Никому его не передавайте. Если токен утёк, удалите его на той же странице GitHub и создайте новый.
+Нужен именно **классический** токен (Tokens (classic)). Новый тип токенов (fine-grained) не работает с чужим личным репозиторием, даже если вы в нём соавтор.
+
+Токен хранится только в браузере на этом устройстве. Никому его не передавайте. Если токен утёк, удалите его на странице https://github.com/settings/tokens и создайте новый.
 
 ## Как это работает
 
