@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NFC Визитки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/admin.css">
+</head>
+<body>
+
+<!-- Login -->
+<div id="login" class="login" hidden>
+  <form class="login-card" id="loginForm">
+    <div class="brand-mark big"></div>
+    <h1>NFC Визитки</h1>
+    <p>Войдите с GitHub-токеном, чтобы управлять визитками</p>
+    <input type="password" id="password" placeholder="GitHub-токен (github_pat_…)" autocomplete="off" required>
+    <button class="btn primary wide" type="submit">Войти</button>
+    <div class="err" id="loginErr"></div>
+    <p class="hint login-help">Токен создаётся один раз на GitHub. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Создать токен ↗</a><br>Доступ: только этот репозиторий, <b>Contents: Read and write</b>.</p>
+  </form>
+</div>
+
+<!-- App -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><div class="brand-mark"></div><b>NFC Визитки</b></div>
+    <div class="top-actions">
+      <button class="btn ghost" id="settingsBtn">Настройки</button>
+      <button class="btn ghost" id="logoutBtn">Выйти</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="side">
+      <button class="btn primary wide" id="newBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Новый клиент
+      </button>
+      <input class="search" id="search" placeholder="Поиск клиентов…">
+      <div class="list" id="list"></div>
+    </aside>
+
+    <!-- Editor -->
+    <main class="editor" id="editor">
+      <div class="empty-state" id="emptyState">
+        <div class="brand-mark big"></div>
+        <h2>Создайте первую визитку</h2>
+        <p>У каждого клиента своя страница с логотипом, цветами и ссылками.<br>Запишите ссылку на NFC-карту — и готово.</p>
+        <button class="btn primary" id="newBtn2">Новый клиент</button>
+      </div>
+
+      <form id="form" hidden autocomplete="off">
+        <section class="card">
+          <div class="card-head"><h3>Ссылка визитки</h3><span class="pill" id="pubState"></span></div>
+          <p class="hint">Этот адрес записывается на NFC-чип. После сохранения страница обновляется на сайте примерно за минуту.</p>
+          <div class="slug-row">
+            <span class="prefix" id="origin"></span>
+            <input id="f-slug" required pattern="[a-z0-9](?:[a-z0-9\-]{0,38}[a-z0-9])?" maxlength="40">
+          </div>
+          <div class="row gap">
+            <button type="button" class="btn soft" id="copyBtn">Скопировать ссылку</button>
+            <a class="btn soft" id="openBtn" target="_blank" rel="noopener">Открыть страницу ↗</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Основное</h3>
+          <div class="logo-row">
+            <label class="drop" id="drop">
+              <input type="file" id="logoFile" accept="image/*" hidden>
+              <img id="logoImg" alt="">
+              <span class="drop-hint" id="dropHint">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+                Загрузить логотип
+              </span>
+            </label>
+            <div class="logo-side">
+              <label class="lbl">Форма логотипа</label>
+              <div class="seg" id="shapeSeg">
+                <button type="button" data-v="circle">Круг</button>
+                <button type="button" data-v="rounded">Скруглённый</button>
+                <button type="button" data-v="plain">Широкий</button>
+              </div>
+              <button type="button" class="link-btn" id="removeLogo">Удалить логотип</button>
+            </div>
+          </div>
+          <label class="lbl">Язык визитки</label>
+          <div class="seg" id="langSeg">
+            <button type="button" data-v="ru">Русский</button>
+            <button type="button" data-v="kk">Қазақша</button>
+            <button type="button" data-v="both">Оба языка</button>
+          </div>
+          <p class="hint" id="langHint"></p>
+          <label class="lbl" for="f-name">Имя или название</label>
+          <input id="f-name" placeholder="Aurora Coffee" maxlength="80">
+          <label class="lbl" for="f-title" id="l-title">Слоган</label>
+          <input id="f-title" placeholder="Спешелти-кофе · с 2019 года" maxlength="120">
+          <label class="lbl" for="f-bio" id="l-bio">О компании</label>
+          <textarea id="f-bio" rows="3" placeholder="Пара слов о бизнесе" maxlength="600"></textarea>
+          <div id="kkFields">
+            <label class="lbl" for="f-titleKk">Слоган (қазақша)</label>
+            <input id="f-titleKk" placeholder="Спешелти кофе · 2019 жылдан бері" maxlength="120">
+            <label class="lbl" for="f-bioKk">О компании (қазақша)</label>
+            <textarea id="f-bioKk" rows="3" placeholder="Бизнес туралы бірнеше сөз" maxlength="600"></textarea>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Ссылки и контакты</h3>
+          <p class="hint">Порядок меняется перетаскиванием. Можно вставить ник или полную ссылку.</p>
+          <div id="links" class="links-ed"></div>
+          <div class="chips" id="addChips"></div>
+        </section>
+
+        <section class="card">
+          <h3>Цвета</h3>
+          <div class="presets" id="presets"></div>
+          <div class="colors">
+            <label class="color"><input type="color" id="c-bg"><span><b>Фон</b><small id="c-bg-v"></small></span></label>
+            <label class="color"><input type="color" id="c-accent"><span><b>Акцент</b><small id="c-accent-v"></small></span></label>
+            <label class="color"><input type="color" id="c-accent2"><span><b>Акцент 2</b><small id="c-accent2-v"></small></span></label>
+          </div>
+        </section>
+
+        <section class="card danger">
+          <div class="card-head"><div><h3>Удалить визитку</h3><p class="hint">Ссылка перестанет работать.</p></div>
+          <button type="button" class="btn danger-btn" id="deleteBtn">Удалить</button></div>
+        </section>
+
+        <div class="savebar" id="savebar">
+          <span id="saveState">Все изменения сохранены</span>
+          <button class="btn primary" type="submit" id="saveBtn">Сохранить</button>
+        </div>
+      </form>
+    </main>
+
+    <!-- Preview -->
+    <aside class="preview">
+      <div class="phone"><div class="notch"></div><iframe id="frame" src="preview.html" title="Предпросмотр"></iframe></div>
+      <p class="preview-cap">Предпросмотр</p>
+    </aside>
+  </div>
+</div>
+
+<dialog id="newDlg">
+  <form method="dialog" id="newForm">
+    <h3>Новый клиент</h3>
+    <label class="lbl" for="n-name">Имя или название</label>
+    <input id="n-name" placeholder="Aurora Coffee" required>
+    <label class="lbl" for="n-slug">Ссылка визитки</label>
+    <div class="slug-row"><span class="prefix" id="origin2"></span><input id="n-slug" required></div>
+    <div class="err" id="newErr"></div>
+    <div class="row end gap"><button type="button" class="btn ghost" value="cancel" id="newCancel">Отмена</button><button class="btn primary" id="newCreate">Создать</button></div>
+  </form>
+</dialog>
+
+<dialog id="setDlg">
+  <form method="dialog" id="setForm">
+    <h3>Настройки</h3>
+    <p class="hint">Показывается мелко внизу каждой визитки.</p>
+    <label class="lbl" for="s-brand">Ваш бренд</label>
+    <input id="s-brand" placeholder="Tap Cards">
+    <label class="lbl" for="s-url">Ваш сайт (необязательно)</label>
+    <input id="s-url" placeholder="tapcards.com">
+    <div class="row end gap"><button type="button" class="btn ghost" id="setCancel">Отмена</button><button class="btn primary">Сохранить</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<script>window.__ADMIN__ = true</script>
+<script src="../assets/config.js"></script>
+<script src="../assets/render.js"></script>
+<script src="../assets/admin.js"></script>
+</body>
+</html>
