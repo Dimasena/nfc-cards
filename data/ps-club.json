@@ -14,7 +14,33 @@
   "accent": "#00c2ff",
   "accent2": "#3d5afe"
  },
- "links": [],
+ "links": [
+  {
+   "type": "instagram",
+   "value": "fgu6y",
+   "label": ""
+  },
+  {
+   "type": "whatsapp",
+   "value": "qweqeq",
+   "label": ""
+  },
+  {
+   "type": "phone",
+   "value": "qweqwee",
+   "label": ""
+  },
+  {
+   "type": "2gis",
+   "value": "qweqweq",
+   "label": ""
+  },
+  {
+   "type": "tiktok",
+   "value": "wqsewewqe",
+   "label": ""
+  }
+ ],
  "createdAt": 1797842326010,
- "updatedAt": 1797842388325
+ "updatedAt": 1797842416921
 }
