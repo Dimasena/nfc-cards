@@ -2,8 +2,8 @@
 
 Электронная визитка для каждого клиента и админ-панель, где их создают и редактируют. Работает **бесплатно на GitHub Pages**: без сервера, без базы данных, с HTTPS.
 
-- **Админ-панель:** `https://dimasena.github.io/nfc-cards/admin/`
-- **Визитка клиента:** `https://dimasena.github.io/nfc-cards/имя-клиента/`, например [demo](https://dimasena.github.io/nfc-cards/demo/)
+- **Админ-панель:** `https://onlytap.kz/admin/`
+- **Визитка клиента:** `https://onlytap.kz/имя-клиента/`, например [demo](https://onlytap.kz/demo/)
 
 ## Возможности
 
