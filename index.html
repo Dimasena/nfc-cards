@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/home/home.css?v=3">
+<link rel="stylesheet" href="assets/home/home.css?v=4">
 </head>
 <body>
 <header class="top band">
@@ -25,6 +25,7 @@
   <nav>
     <a href="#how" data-kk="Қалай жұмыс істейді">Как работает</a>
     <a href="#cards" data-kk="Карталар">Карты</a>
+    <a href="#stamps" data-kk="Мөртабандар">Штампы</a>
     <a href="#maker" data-kk="Конструктор">Конструктор</a>
     <a href="#works" data-kk="Жұмыстар">Работы</a>
     <a href="#price" data-kk="Бағалар">Цены</a>
@@ -87,6 +88,20 @@
       <div class="go"><a class="btn big lime" href="demo/" data-kk="Мысалын ашу">Открыть пример</a><a class="btn big line" href="#order" data-d="card" data-kk="Визиткаға тапсырыс беру">Заказать визитку</a></div>
     </div>
     <div class="phone"><img src="assets/home/visit.jpg" width="780" height="1688" loading="lazy" alt="Пример визитки кофейни на экране телефона"></div>
+  </article>
+  <article class="visit loyal" id="stamps">
+    <div>
+      <h3 data-kk="Мөртабан картасы">Карта штампов</h3>
+      <p data-kk="Қонақ телефонын тіреуішке жақындатып, картасын ашады және сыйлыққа мөртабан жинайды. Кофеханалар, наубайханалар, барбершоптар мен автожуу орындары үшін.">Гость касается подставки телефоном, открывает свою карту и копит штампы на подарок. Для кофеен, пекарен, барбершопов и моек.</p>
+      <ul>
+        <li data-kk="Қосымша да, қағаз карта да керек емес">Без приложения и бумажных карточек</li>
+        <li data-kk="Мөртабанды тек сіздің қызметкеріңіз қояды">Штамп ставит только ваш сотрудник</li>
+        <li data-kk="Қанша қонақ қайта келгенін көресіз">Видно, сколько гостей вернулись</li>
+        <li data-kk="Алғашқы 30 күн тегін">Первые 30 дней бесплатно</li>
+      </ul>
+      <div class="go"><a class="btn big" href="#order" data-d="stamp" data-kk="Мөртабан картасын қосу">Подключить штампы</a><a class="btn big line" href="https://card.onlytap.kz/c/demo" data-kk="Мысалын ашу">Открыть пример</a></div>
+    </div>
+    <div class="pass" role="img" aria-label="Пример карты: 5 штампов из 8, подарок — бесплатный кофе"><b data-kk="Сіздің кофеханаңыз">Ваша кофейня</b><span data-kk="Мөртабан: 5 / 8">Штампы: 5 из 8</span><div><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><small data-kk="Сыйлық: тегін кофе">Подарок: бесплатный кофе</small></div>
   </article>
 </section>
 
@@ -176,9 +191,10 @@
         <label><input type="radio" name="d" value="insta"><span>Instagram</span></label>
         <label><input type="radio" name="d" value="own"><span data-kk="Жеке дизайн">Свой дизайн</span></label>
         <label><input type="radio" name="d" value="card"><span data-kk="Визитка">Визитка</span></label>
+        <label class="wide"><input type="radio" name="d" value="stamp"><span data-kk="Мөртабан картасы">Карта штампов</span></label>
       </div></fieldset>
-    <label for="qty" data-kk="Карта саны">Количество карт</label>
-    <div class="qty"><button type="button" id="minus" aria-label="Меньше">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="9999" value="10"><button type="button" id="plus" aria-label="Больше">+</button></div>
+    <label for="qty" id="qtyLab" data-kk="Карта саны">Количество карт</label>
+    <div class="qty" id="qtyBox"><button type="button" id="minus" aria-label="Меньше">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="9999" value="10"><button type="button" id="plus" aria-label="Больше">+</button></div>
     <label for="biz" data-kk="Бизнес атауы">Название бизнеса</label><input id="biz" type="text" maxlength="80" autocomplete="organization">
     <label for="city" data-kk="Жеткізу қаласы">Город доставки</label><input id="city" type="text" maxlength="60" autocomplete="address-level2">
     <p class="mine" id="mine" hidden></p>
@@ -195,6 +211,7 @@
     <details><summary data-kk="Сатып алғаннан кейін сілтемені өзгертуге бола ма?">Можно сменить ссылку после покупки?</summary><p data-kk="Иә. Бізге жазыңыз, картадағы сілтемені жаңартамыз.">Да. Напишите нам, и мы обновим ссылку на карте.</p></details>
     <details><summary data-kk="Картаны зарядтау керек пе?">Карту нужно заряжать?</summary><p data-kk="Жоқ, картада батарея жоқ.">Нет, в карте нет батареи.</p></details>
     <details><summary data-kk="Филиалдар желісіне тапсырыс беруге бола ма?">Можно заказать для сети филиалов?</summary><p data-kk="Иә. Әр филиалға өз сілтемесін жазып, карталарды таңбалаймыз.">Да. Для каждого филиала прошьём свою ссылку и подпишем карты, чтобы они не путались.</p></details>
+    <details><summary data-kk="Мөртабан картасы қалай жұмыс істейді?">Как работает карта штампов?</summary><p data-kk="Қонақ телефонын тіреуішке жақындатады немесе QR-кодты сканерлеп, атын жазады да, картасын алады. Қызметкер картадағы кодты өз телефонымен сканерлеп, мөртабан қосады.">Гость касается подставки или сканирует QR-код, вводит имя и получает карту. Сотрудник сканирует код с карты своим телефоном и добавляет штамп.</p></details>
   </div>
 </section>
 </main>
@@ -204,6 +221,6 @@
   <p><a href="tel:+77066331701">+7 706 633 17 01</a><a href="https://wa.me/77066331701" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/onlytap.kz" target="_blank" rel="noopener">Instagram</a><a href="admin/" rel="nofollow" data-kk="Қызметкерлерге кіру">Вход для сотрудников</a></p>
   <small>© 2026 OnlyTap.kz</small>
 </footer>
-<script src="assets/home/home.js?v=3"></script>
+<script src="assets/home/home.js?v=4"></script>
 </body>
 </html>

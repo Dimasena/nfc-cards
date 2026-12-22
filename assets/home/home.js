@@ -124,16 +124,20 @@
   // price per card: [standard, custom design]
   const price = (q) => (q >= 100 ? [990, 1190] : q >= 10 ? [1490, 1990] : [1990, 2490]);
   const NAMES = {
-    ru: { gis: 'Отзывы в 2GIS', insta: 'Instagram', own: 'Индивидуальный дизайн', card: 'Электронная визитка' },
-    kk: { gis: '2GIS пікірлері', insta: 'Instagram', own: 'Жеке дизайн', card: 'Электронды визитка' },
+    ru: { gis: 'Отзывы в 2GIS', insta: 'Instagram', own: 'Индивидуальный дизайн', card: 'Электронная визитка', stamp: 'Карта штампов' },
+    kk: { gis: '2GIS пікірлері', insta: 'Instagram', own: 'Жеке дизайн', card: 'Электронды визитка', stamp: 'Мөртабан картасы' },
   };
   const qty = $('#qty');
   const count = () => Math.min(9999, Math.max(1, parseInt(qty.value, 10) || 1));
   const design = () => $('[name=d]:checked').value;
   const total = () => { const p = price(count())[design() === 'own' ? 1 : 0]; return [p, p * count()]; };
   function sum() {
-    const [p, t] = total();
-    if (design() === 'card') {
+    const [p, t] = total(), stamp = design() === 'stamp';
+    $('#qtyLab').hidden = $('#qtyBox').hidden = stamp;
+    if (stamp) {
+      $('#total').textContent = lang === 'kk' ? '30 күн тегін' : '30 дней бесплатно';
+      $('#each').textContent = lang === 'kk' ? 'кейінгі бағасын WhatsApp-та айтамыз' : 'цену после пробы назовём в WhatsApp';
+    } else if (design() === 'card') {
       $('#total').textContent = lang === 'kk' ? 'Бағасын есептейміз' : 'Рассчитаем цену';
       $('#each').textContent = lang === 'kk' ? 'және WhatsApp-та жазамыз' : 'и напишем в WhatsApp';
     } else {
@@ -155,11 +159,11 @@
     e.preventDefault(); setQty(count());
     const kk = lang === 'kk', d = design(), biz = $('#biz').value.trim(), city = $('#city').value.trim();
     const text = [
-      kk ? 'Сәлеметсіз бе! OnlyTap картасына тапсырыс бергім келеді.' : 'Здравствуйте! Хочу заказать карты OnlyTap.',
-      (kk ? 'Карта: ' : 'Карта: ') + NAMES[lang][d],
+      d === 'stamp' ? (kk ? 'Сәлеметсіз бе! OnlyTap мөртабан картасын қосқым келеді.' : 'Здравствуйте! Хочу подключить карту штампов OnlyTap.') : kk ? 'Сәлеметсіз бе! OnlyTap картасына тапсырыс бергім келеді.' : 'Здравствуйте! Хочу заказать карты OnlyTap.',
+      d !== 'stamp' && (kk ? 'Карта: ' : 'Карта: ') + NAMES[lang][d],
       used && (kk ? 'Конструктордағы дизайн: ' : 'Дизайн из конструктора: ') + describe(),
-      (kk ? 'Саны: ' : 'Количество: ') + count(),
-      d !== 'card' && (kk ? 'Сомасы: ' : 'Сумма на сайте: ') + money(total()[1]),
+      d !== 'stamp' && (kk ? 'Саны: ' : 'Количество: ') + count(),
+      d !== 'card' && d !== 'stamp' && (kk ? 'Сомасы: ' : 'Сумма на сайте: ') + money(total()[1]),
       biz && (kk ? 'Бизнес: ' : 'Бизнес: ') + biz,
       city && (kk ? 'Қала: ' : 'Город: ') + city,
     ].filter(Boolean).join('\n');
