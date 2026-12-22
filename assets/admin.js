@@ -6,7 +6,7 @@
  * Every save is one commit; GitHub Pages republishes the site in about a minute. */
 (function () {
   const $ = (s) => document.querySelector(s);
-  const { ICONS, TYPES, I18N, digits, fix, check, initials } = window.CardKit;
+  const { ICONS, BRAND, TYPES, I18N, digits, fix, check, initials } = window.CardKit;
   const CFG = window.CARD_CONFIG || {};
   const API = (CFG.apiBase || 'https://api.github.com').replace(/\/$/, '');
   const REPO = `/repos/${CFG.owner}/${CFG.repo}`;
@@ -358,7 +358,7 @@
     current.links.forEach((l, idx) => {
       const row = document.createElement('div');
       row.className = 'lrow'; row.draggable = true;
-      row.innerHTML = `<span class="grip" title="Перетащить"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span><span class="lic" title="${typeLabel(l.type)}">${ICONS[l.type]}</span>`;
+      row.innerHTML = `<span class="grip" title="Перетащить"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span><span class="lic${l.type === '2gis' ? ' full' : ''}" style="${BRAND[l.type] ? `color:#fff;background:${BRAND[l.type]}` : ''}" title="${typeLabel(l.type)}">${ICONS[l.type]}</span>`;
       const val = document.createElement('input');
       val.value = l.value; val.placeholder = PLACEHOLDER[l.type]; val.className = 'l-val';
       const err = document.createElement('p'); err.className = 'l-err';
