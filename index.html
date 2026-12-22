@@ -6,7 +6,7 @@
 <title>NFC-карты для бизнеса — OnlyTap.kz</title>
 <meta name="description" content="NFC-карты для отзывов в 2GIS, Instagram и электронных визиток. От 990 ₸ за карту, изготовление от 1 рабочего дня, доставка по Алматы бесплатно от 10 карт.">
 <link rel="canonical" href="https://onlytap.kz/">
-<meta name="theme-color" content="#6bff00">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://onlytap.kz/">
 <meta property="og:title" content="NFC-карты для бизнеса — OnlyTap.kz">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/home/home.css?v=2">
+<link rel="stylesheet" href="assets/home/home.css?v=3">
 </head>
 <body>
 <header class="top band">
@@ -25,6 +25,7 @@
   <nav>
     <a href="#how" data-kk="Қалай жұмыс істейді">Как работает</a>
     <a href="#cards" data-kk="Карталар">Карты</a>
+    <a href="#maker" data-kk="Конструктор">Конструктор</a>
     <a href="#works" data-kk="Жұмыстар">Работы</a>
     <a href="#price" data-kk="Бағалар">Цены</a>
     <a href="#faq" data-kk="Сұрақтар">Вопросы</a>
@@ -40,28 +41,17 @@
     <p class="lead" data-kk="2GIS-тегі пікір, Instagram немесе электронды визитка бір жанасумен ашылады. Қосымшасыз, QR-кодсыз.">Отзыв в 2GIS, Instagram или электронная визитка открываются одним касанием карты. Без приложений и QR-кодов.</p>
     <div class="go">
       <a class="btn big" href="#order" data-kk="Есептеп, тапсырыс беру">Рассчитать и заказать</a>
-      <a class="btn big line" href="https://wa.me/77066331701" target="_blank" rel="noopener" data-kk="WhatsApp-қа жазу">Написать в WhatsApp</a>
+      <a class="btn big line" href="#maker" data-kk="Дизайн құрастыру">Собрать свой дизайн</a>
     </div>
-    <p class="note" data-kk="100 картадан бастап — 990 ₸-ден. 10 картадан бастап Алматы бойынша жеткізу тегін.">От 990 ₸ за карту при заказе от 100 штук. По Алматы от 10 карт доставим бесплатно.</p>
+    <dl class="facts">
+      <div><dt data-kk="990 ₸-ден">от 990 ₸</dt><dd data-kk="100 картадан бастап, бір карта үшін">за карту при заказе от 100</dd></div>
+      <div><dt data-kk="1 жұмыс күні">1 рабочий день</dt><dd data-kk="стандартты дизайнды дайындау">на стандартный дизайн</dd></div>
+      <div><dt data-kk="Жеткізу 0 ₸">0 ₸ доставка</dt><dd data-kk="Алматы бойынша 10 картадан">по Алматы от 10 карт</dd></div>
+    </dl>
   </div>
-  <div class="demo" id="demo" data-on="gis">
-    <div class="pick" role="group" aria-label="Что открывает карта">
-      <button type="button" data-v="gis" aria-pressed="true">2GIS</button>
-      <button type="button" data-v="insta" aria-pressed="false">Instagram</button>
-      <button type="button" data-v="card" aria-pressed="false" data-kk="Визитка">Визитка</button>
-    </div>
-    <div class="scene">
-      <div class="plastic">
-        <img class="s-gis" src="assets/home/card-2gis.webp" width="1200" height="740" alt="Чёрная NFC-карта «Оцените нас в 2GIS»">
-        <img class="s-insta" src="assets/home/card-instagram.webp" width="1200" height="754" alt="Чёрная NFC-карта «Мы в Instagram»">
-        <div class="s-card face"><img src="assets/home/logo.svg" alt=""><b data-kk="Сіздің логотипіңіз">Ваш логотип</b><span data-kk="Телефонды жақындатыңыз">Приложите телефон</span></div>
-      </div>
-      <div class="phone" aria-hidden="true">
-        <div class="scr s-gis"><b data-kk="Сіздің компанияңыз">Ваша компания</b><span data-kk="Қалай болды?">Как прошёл визит?</span><i class="stars">★★★★★</i><div class="field"><u></u><u></u><u></u></div><em data-kk="Пікір жіберу">Отправить отзыв</em></div>
-        <div class="scr s-insta"><div class="ava"></div><b>your.brand</b><em data-kk="Жазылу">Подписаться</em><div class="grid"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div></div>
-        <div class="scr s-card"><div class="ava a2">A</div><b data-kk="Аурора кофеханасы">Кофейня Аурора</b><span data-kk="Спешелти кофе">Спешелти-кофе</span><p>Instagram</p><p>WhatsApp</p><p>2GIS</p><em data-kk="Контактіні сақтау">Сохранить контакт</em></div>
-      </div>
-    </div>
+  <div class="film">
+    <video id="hero" src="assets/home/hero-tap-10.mp4" poster="assets/home/hero-tap.jpg" width="1000" height="1000" autoplay muted loop playsinline aria-label="Телефон подносят к NFC-карте, открывается форма отзыва 2GIS, затем так же открывается Instagram"></video>
+    <button type="button" class="play" aria-label="Пауза"></button>
   </div>
 </section>
 
@@ -80,10 +70,68 @@
 <section class="band kinds" id="cards">
   <h2 data-kk="Кез келген сілтемеге карта">Карта под любую ссылку</h2>
   <p class="lead" data-kk="Пікірлер, әлеуметтік желілер, мәзір, сайт немесе WhatsApp. Сілтемені кейін өзгертуге болады: бізге жазсаңыз жеткілікті.">Отзывы, соцсети, меню, сайт или WhatsApp. Ссылку можно сменить и после покупки, просто напишите нам.</p>
+  <div class="two">
+    <article><img src="assets/home/card-2gis.webp" width="1200" height="740" loading="lazy" alt="Карта «Оцените нас в 2GIS»"><h3 data-kk="2GIS пікірлері">Отзывы в 2GIS</h3><p data-kk="Нүктеңіздің пікір формасына тікелей өту.">Прямой переход на форму отзыва вашей точки.</p><a href="#order" data-d="gis" data-kk="Осы картаға тапсырыс беру">Заказать эту карту</a></article>
+    <article><img src="assets/home/card-instagram.webp" width="1200" height="754" loading="lazy" alt="Карта «Мы в Instagram»"><h3>Instagram</h3><p data-kk="Клиент бірден жазылуы үшін профиль ашылады.">Открывается профиль, чтобы клиент сразу подписался.</p><a href="#order" data-d="insta" data-kk="Осы картаға тапсырыс беру">Заказать эту карту</a></article>
+  </div>
+  <article class="visit">
+    <div>
+      <h3 data-kk="Электронды визитка">Электронная визитка</h3>
+      <p data-kk="Карта логотипіңіз, байланыстарыңыз және барлық сілтемелеріңіз бар жеке бетті ашады.">Карта открывает личную страницу с вашим логотипом, контактами и всеми ссылками.</p>
+      <ul>
+        <li data-kk="Контакт телефонға бір басумен сақталады">Контакт сохраняется в телефон одним нажатием</li>
+        <li data-kk="Түстері мен логотипі брендіңізге сай">Цвета и логотип под ваш бренд</li>
+        <li data-kk="Орыс және қазақ тілдерінде">На русском и казахском</li>
+        <li data-kk="Деректер өзгерсе, картаны ауыстырудың қажеті жоқ">Данные изменились, а карту менять не нужно</li>
+      </ul>
+      <div class="go"><a class="btn big lime" href="demo/" data-kk="Мысалын ашу">Открыть пример</a><a class="btn big line" href="#order" data-d="card" data-kk="Визиткаға тапсырыс беру">Заказать визитку</a></div>
+    </div>
+    <div class="phone"><img src="assets/home/visit.jpg" width="780" height="1688" loading="lazy" alt="Пример визитки кофейни на экране телефона"></div>
+  </article>
+</section>
+
+<section class="band maker" id="maker">
+  <h2 data-kk="Картаңызды осында құрастырыңыз">Соберите свою карту</h2>
+  <p class="lead" data-kk="Логотипіңізді жүктеп, түстерін таңдаңыз. Біз дизайнды пысықтап, басып шығарар алдында сізбен келісеміз.">Загрузите логотип и выберите цвета. Мы доработаем дизайн и согласуем его с вами до печати.</p>
+  <div class="bench">
+    <div class="stage">
+      <div class="view" id="view" data-view="stand"><canvas id="card" width="1200" height="756" role="img" aria-label="Предпросмотр вашей карты"></canvas></div>
+      <div class="seg" id="views" role="group" aria-label="Вид карты"><button type="button" data-v="stand" aria-pressed="true" data-kk="Үстелде">На столе</button><button type="button" data-v="flat" aria-pressed="false" data-kk="Тура">Прямо</button></div>
+      <p class="fine" data-kk="Шамамен алынған көрініс: баспа мен экран түстері сәл өзгеше.">Примерный вид: цвета печати и экрана немного отличаются.</p>
+    </div>
+    <form id="tools">
+      <fieldset><legend data-kk="Карта не ашады">Что открывает карта</legend>
+        <div class="opts">
+          <label><input type="radio" name="k" value="gis" checked><span>2GIS</span></label>
+          <label><input type="radio" name="k" value="insta"><span>Instagram</span></label>
+          <label><input type="radio" name="k" value="card"><span data-kk="Визитка">Визитка</span></label>
+          <label><input type="radio" name="k" value="own"><span data-kk="Өз макетім">Мой макет</span></label>
+        </div></fieldset>
+      <div><label for="logo" class="lab" id="logoLab" data-kk="Логотип">Логотип</label>
+        <div class="file" id="drop"><input id="logo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="logoErr"><b id="fname"></b><small data-kk="PNG, JPG немесе WebP, 10 МБ-қа дейін">PNG, JPG или WebP до 10 МБ</small></div>
+        <button type="button" class="text" id="clear" hidden data-kk="Файлды алып тастау">Убрать файл</button><p class="bad" id="logoErr" role="alert"></p></div>
+      <div class="notown"><label class="lab" for="title" data-kk="Логотип жоқ болса, атауы">Название, если нет логотипа</label><input id="title" type="text" maxlength="28" autocomplete="organization"></div>
+      <fieldset class="notown"><legend data-kk="Түстер">Цвета</legend><div class="sw" id="presets"></div>
+        <div class="pair"><label><input type="color" id="bg" value="#111311"><span data-kk="Фон">Фон</span></label><label><input type="color" id="ac" value="#6bff00"><span data-kk="Акцент">Акцент</span></label></div></fieldset>
+      <fieldset class="notown"><legend data-kk="Өрнек">Узор</legend>
+        <div class="opts four">
+          <label><input type="radio" name="p" value="wave" checked><span data-kk="Толқын">Волна</span></label>
+          <label><input type="radio" name="p" value="cut"><span data-kk="Қиық">Срез</span></label>
+          <label><input type="radio" name="p" value="rings"><span data-kk="Шеңбер">Круги</span></label>
+          <label><input type="radio" name="p" value="none"><span data-kk="Өрнексіз">Без узора</span></label>
+        </div></fieldset>
+      <div class="go"><a class="btn big" href="#order" id="useIt" data-kk="Осы дизайнға тапсырыс беру">Заказать этот дизайн</a><button type="button" class="btn big line" id="save" data-kk="Макетті жүктеп алу">Скачать макет</button></div>
+      <p class="fine" data-kk="Макетті жүктеп алып, WhatsApp чатында тіркеңіз: сілтеме арқылы файл жіберілмейді.">Скачайте макет и прикрепите его в чате WhatsApp: сам он туда не отправится.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band reels" id="video">
+  <h2 data-kk="Картаның қалай жұмыс істейтінін көріңіз">Посмотрите, как карта работает</h2>
   <div class="three">
-    <article><div class="pic"><img src="assets/home/card-2gis.webp" width="1200" height="740" loading="lazy" alt="Карта «Оцените нас в 2GIS»"></div><h3 data-kk="2GIS пікірлері">Отзывы в 2GIS</h3><p data-kk="Нүктеңіздің пікір формасына тікелей өту.">Прямой переход на форму отзыва вашей точки.</p><a href="#order" data-d="gis" data-kk="Осы картаға тапсырыс беру">Заказать эту карту</a></article>
-    <article><div class="pic"><img src="assets/home/card-instagram.webp" width="1200" height="754" loading="lazy" alt="Карта «Мы в Instagram»"></div><h3>Instagram</h3><p data-kk="Клиент бірден жазылуы үшін профиль ашылады.">Открывается профиль, чтобы клиент сразу подписался.</p><a href="#order" data-d="insta" data-kk="Осы картаға тапсырыс беру">Заказать эту карту</a></article>
-    <article><div class="pic"><div class="face"><img src="assets/home/logo.svg" alt=""><b data-kk="Сіздің логотипіңіз">Ваш логотип</b><span data-kk="Телефонды жақындатыңыз">Приложите телефон</span></div></div><h3 data-kk="Электронды визитка">Электронная визитка</h3><p data-kk="Логотипіңіз, байланыстарыңыз және барлық сілтемелер бір бетте. «Контактіні сақтау» түймесі бар.">Ваш логотип, контакты и все ссылки на одной странице, с кнопкой «Сохранить контакт».</p><a href="demo/" data-kk="Мысалын көру">Посмотреть пример</a></article>
+    <figure><div class="film"><video data-src="assets/home/work-video-2.mp4" poster="assets/home/work-video-2.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Замер: сколько секунд занимает отзыв в 2GIS с картой OnlyTap"></video><button type="button" class="play" aria-label="Воспроизвести"></button></div><figcaption data-kk="2GIS-те пікір қалдыруға неше секунд кетеді">Сколько секунд занимает отзыв в 2GIS</figcaption></figure>
+    <figure><div class="film"><video data-src="assets/home/work-video-3.mp4" poster="assets/home/work-video-3.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Карта OnlyTap открывает 2GIS на телефоне с Android"></video><button type="button" class="play" aria-label="Воспроизвести"></button></div><figcaption data-kk="Android телефонымен тексереміз">Проверяем на телефоне с Android</figcaption></figure>
+    <figure><div class="film"><video data-src="assets/home/work-video.mp4" poster="assets/home/work-video.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Карты OnlyTap вблизи"></video><button type="button" class="play" aria-label="Воспроизвести"></button></div><figcaption data-kk="Карталар жақыннан">Карты вблизи</figcaption></figure>
   </div>
 </section>
 
@@ -97,7 +145,7 @@
     <figure><img src="assets/home/work-adventure.webp" width="960" height="1280" loading="lazy" alt="Белые карты Adventure 361"><figcaption>Adventure 361</figcaption></figure>
     <figure><img src="assets/home/work-1.webp" width="960" height="1280" loading="lazy" alt="Бордовые карты Olivka"><figcaption>Olivka</figcaption></figure>
   </div>
-  <a class="btn big lime" href="https://instagram.com/onlytap.kz" target="_blank" rel="noopener" data-kk="Басқа жұмыстар Instagram-да">Больше работ в Instagram</a>
+  <a class="btn big line" href="https://instagram.com/onlytap.kz" target="_blank" rel="noopener" data-kk="Басқа жұмыстар Instagram-да">Больше работ в Instagram</a>
 </section>
 
 <section class="band price" id="price">
@@ -133,6 +181,7 @@
     <div class="qty"><button type="button" id="minus" aria-label="Меньше">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="9999" value="10"><button type="button" id="plus" aria-label="Больше">+</button></div>
     <label for="biz" data-kk="Бизнес атауы">Название бизнеса</label><input id="biz" type="text" maxlength="80" autocomplete="organization">
     <label for="city" data-kk="Жеткізу қаласы">Город доставки</label><input id="city" type="text" maxlength="60" autocomplete="address-level2">
+    <p class="mine" id="mine" hidden></p>
     <div class="sum" aria-live="polite"><strong id="total"></strong><span id="each"></span></div>
     <button class="btn big" type="submit" data-kk="Өтінімді WhatsApp-қа жіберу">Отправить заявку в WhatsApp</button>
   </form>
@@ -155,6 +204,6 @@
   <p><a href="tel:+77066331701">+7 706 633 17 01</a><a href="https://wa.me/77066331701" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/onlytap.kz" target="_blank" rel="noopener">Instagram</a><a href="admin/" rel="nofollow" data-kk="Қызметкерлерге кіру">Вход для сотрудников</a></p>
   <small>© 2026 OnlyTap.kz</small>
 </footer>
-<script src="assets/home/home.js?v=2"></script>
+<script src="assets/home/home.js?v=3"></script>
 </body>
 </html>
