@@ -6,7 +6,7 @@
  * Every save is one commit; GitHub Pages republishes the site in about a minute. */
 (function () {
   const $ = (s) => document.querySelector(s);
-  const { ICONS, TYPES, I18N } = window.CardKit;
+  const { ICONS, TYPES, I18N, digits, fix, check, initials } = window.CardKit;
   const CFG = window.CARD_CONFIG || {};
   const API = (CFG.apiBase || 'https://api.github.com').replace(/\/$/, '');
   const REPO = `/repos/${CFG.owner}/${CFG.repo}`;
@@ -30,7 +30,7 @@
   };
   const ADD_ORDER = ['instagram', 'whatsapp', 'phone', '2gis', 'threads', 'tiktok', 'telegram', 'email', 'website', 'custom'];
   const LINK_TYPES = Object.keys(TYPES);
-  const RESERVED = new Set(['admin', 'assets', 'data', 'index', '404']);
+  const RESERVED = new Set(['admin', 'assets', 'data', 'index', '404', 'kk', 'ru']);
   const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
   const SLUG_ERR = 'Ссылка: только латинские буквы, цифры и дефис (до 40 символов).';
   const LANG_HINT = {
@@ -125,7 +125,7 @@
       logoShape: ['circle', 'rounded', 'plain'].includes(p.logoShape) ? p.logoShape : 'circle',
       theme: { bg: color(t.bg, '#0b0b14'), accent: color(t.accent, '#7c5cff'), accent2: color(t.accent2, '#ff5ca8') },
       links: (Array.isArray(p.links) ? p.links : []).filter((l) => l && LINK_TYPES.includes(l.type))
-        .map((l) => ({ type: l.type, value: str(l.value, 500), label: str(l.label, 60) })),
+        .map((l) => ({ type: l.type, value: str(fix(l).value, 500), label: str(l.label, 60) })),
       createdAt: p.createdAt || Date.now(),
       updatedAt: p.updatedAt || Date.now(),
     };
@@ -158,7 +158,8 @@
     if (bio) L.push(`NOTE:${e(bio)}`);
     const tels = new Set();
     for (const l of p.links) {
-      const tel = '+' + l.value.replace(/[^\d]/g, '');
+      if (check(l)) continue;
+      const tel = '+' + digits(l.value);
       if ((l.type === 'phone' || (l.type === 'whatsapp' && !/^https?:/i.test(l.value))) && tel.length > 4 && !tels.has(tel)) { tels.add(tel); L.push(`TEL;TYPE=CELL:${tel}`); }
       else if (l.type === 'email') L.push(`EMAIL;TYPE=INTERNET:${l.value}`);
       else if (l.type === 'website') L.push(`URL:${/^https?:/i.test(l.value) ? l.value : 'https://' + l.value}`);
@@ -211,7 +212,7 @@
     const want = decodeURIComponent(location.hash.slice(1));
     const sorted = sortedCards();
     if (want && cards[want]) open(want);
-    else if (sorted[0] && innerWidth > 960) open(sorted[0].slug);
+    else if (sorted[0] && innerWidth > 800) open(sorted[0].slug);
     else showEmpty();
   }
 
@@ -229,7 +230,7 @@
       const th = document.createElement('div'); th.className = 'thumb';
       th.style.background = `linear-gradient(135deg, ${p.theme.accent}, ${p.theme.accent2})`;
       if (p.logo) { const im = new Image(); im.src = p.logo; th.append(im); th.style.background = p.theme.bg; }
-      else th.textContent = (p.name || p.slug).slice(0, 2).toUpperCase();
+      else th.textContent = initials(p.name || p.slug);
       const meta = document.createElement('div'); meta.className = 'meta';
       const nb = document.createElement('b'); nb.textContent = p.name || p.slug;
       const sm = document.createElement('small'); sm.textContent = '/' + p.slug;
@@ -247,11 +248,12 @@
   }
   function open(slug) {
     if (dirty && !confirm('Есть несохранённые изменения. Отменить их?')) return;
+    clearTimeout(watching); watching = null;
     current = clone(cards[slug]); currentSlug = slug; setDirty(false);
     history.replaceState(null, '', '#' + slug);
     $('#emptyState').hidden = true; $('#form').hidden = false;
     fillForm(); drawList(); pushPreview();
-    if (innerWidth <= 960) $('#form').scrollIntoView({ behavior: 'smooth' });
+    if (innerWidth <= 800) $('#form').scrollIntoView({ behavior: 'smooth' });
   }
   function fillForm() {
     const p = current;
@@ -259,8 +261,23 @@
     $('#f-name').value = p.name; $('#f-title').value = p.title; $('#f-bio').value = p.bio;
     $('#f-titleKk').value = p.titleKk || ''; $('#f-bioKk').value = p.bioKk || '';
     $('#openBtn').href = cardUrl(currentSlug);
-    $('#pubState').textContent = 'Опубликована';
+    if (!watching) setPub('Опубликована');
     drawLang(); drawLogo(); drawShape(); drawLinks(); drawColors();
+  }
+  // After a save, wait until the new version is really on the site.
+  let watching = null;
+  function setPub(text, wait) { const n = $('#pubState'); n.textContent = text; n.classList.toggle('wait', !!wait); }
+  function watchPublish(slug, stamp) {
+    clearTimeout(watching); let n = 0;
+    const here = () => currentSlug === slug;
+    if (here()) setPub('Публикуется…', true);
+    const tick = async () => {
+      let live = false;
+      try { live = (await (await fetch(cardUrl(slug) + '?t=' + Date.now(), { cache: 'no-store' })).text()).includes('"updatedAt":' + stamp); } catch {}
+      if (live || ++n > 30) { watching = null; if (here()) setPub(live ? 'Опубликована' : 'Скоро обновится'); if (live) toast('Визитка обновилась на сайте'); return; }
+      watching = setTimeout(tick, 8000);
+    };
+    watching = setTimeout(tick, 3000);
   }
   function setDirty(v) {
     dirty = v;
@@ -344,7 +361,11 @@
       row.innerHTML = `<span class="grip" title="Перетащить"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span><span class="lic" title="${typeLabel(l.type)}">${ICONS[l.type]}</span>`;
       const val = document.createElement('input');
       val.value = l.value; val.placeholder = PLACEHOLDER[l.type]; val.className = 'l-val';
-      val.oninput = () => { l.value = val.value; changed(); };
+      const err = document.createElement('p'); err.className = 'l-err';
+      const showErr = () => { err.textContent = check(l); row.classList.toggle('bad', !!err.textContent); };
+      val.setAttribute('aria-label', typeLabel(l.type));
+      val.oninput = () => { l.value = val.value; if (row.classList.contains('bad')) showErr(); changed(); };
+      val.onblur = showErr;
       const lab = document.createElement('input');
       lab.value = l.label; lab.placeholder = typeLabel(l.type) + ' (название)'; lab.className = 'l-label';
       lab.oninput = () => { l.label = lab.value; changed(); };
@@ -352,7 +373,11 @@
       x.type = 'button'; x.className = 'x'; x.title = 'Удалить';
       x.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
       x.onclick = () => { current.links.splice(idx, 1); drawLinks(); changed(); };
-      row.append(val, lab, x);
+      const up = document.createElement('button');
+      up.type = 'button'; up.className = 'up'; up.title = 'Выше'; up.setAttribute('aria-label', 'Поднять выше'); up.disabled = idx === 0;
+      up.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+      up.onclick = () => { const [m] = current.links.splice(idx, 1); current.links.splice(idx - 1, 0, m); drawLinks(); changed(); };
+      row.prepend(up); row.append(val, lab, x, err); showErr();
       row.addEventListener('mousedown', (e) => { row.draggable = !!e.target.closest('.grip, .lic'); });
       row.addEventListener('dragstart', () => { dragFrom = idx; row.classList.add('dragging'); });
       row.addEventListener('dragend', () => row.classList.remove('dragging'));
@@ -420,6 +445,11 @@
     raf = requestAnimationFrame(() => frame.contentWindow.postMessage({ type: 'preview', profile: current, settings }, location.origin));
   }
 
+  const showPreview = (on) => document.body.classList.toggle('show-preview', on);
+  $('#previewBtn').onclick = () => showPreview(true);
+  $('#previewClose').onclick = () => showPreview(false);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') showPreview(false); });
+
   // ---------- save / delete ----------
   let busy = false;
   async function save() {
@@ -427,7 +457,12 @@
     const slug = (current.slug || '').toLowerCase();
     if (!SLUG_RE.test(slug) || RESERVED.has(slug)) return toast(SLUG_ERR, 4000);
     if (slug !== currentSlug && cards[slug]) return toast('Такая ссылка уже занята.', 4000);
-    busy = true; const btn = $('#saveBtn'); btn.disabled = true; $('#saveState').textContent = 'Публикую…';
+    if (current.links.some((l) => check(l))) {
+      drawLinks(); const bad = document.querySelector('.lrow.bad .l-val');
+      bad.scrollIntoView({ block: 'center' }); bad.focus({ preventScroll: true });
+      return toast('Проверьте ссылки, отмеченные красным', 4000);
+    }
+    busy = true; $('#form').inert = true; const btn = $('#saveBtn'); btn.disabled = true; $('#saveState').textContent = 'Публикую…';
     try {
       await getTemplate();
       const next = normalize({ ...current, slug, links: current.links.filter((l) => l.value.trim()), updatedAt: Date.now() });
@@ -438,9 +473,10 @@
       current = clone(next); currentSlug = slug;
       history.replaceState(null, '', '#' + slug);
       setDirty(false); fillForm(); drawList(); pushPreview();
+      watchPublish(slug, next.updatedAt);
       toast('Сохранено. На сайте обновится примерно через минуту', 4000);
     } catch (err) { setDirty(true); toast(err.message, 5000); }
-    finally { busy = false; btn.disabled = false; }
+    finally { busy = false; btn.disabled = false; $('#form').inert = false; }
   }
   $('#form').addEventListener('submit', (e) => { e.preventDefault(); save(); });
   document.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
@@ -488,7 +524,7 @@
       await commit(cardFiles(p), `Новая визитка «${p.name || slug}»`);
       cards[slug] = p;
       $('#newDlg').close();
-      open(slug);
+      open(slug); watchPublish(slug, p.updatedAt);
       toast('Визитка создана — добавьте логотип и ссылки');
     } catch (err) { $('#newErr').textContent = err.message; }
     finally { btn.disabled = false; }

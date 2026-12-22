@@ -7,7 +7,7 @@
     instagram: svg('<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/>'),
     whatsapp: svg('<path d="M3.5 20.5l1.3-4.2A8.6 8.6 0 1 1 8 19.4z"/><path d="M9.2 8.6c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.2.4 0 .6.6 1 1.4 1.8 2.5 2.4.2.1.5.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .5-.2 1.2-.8 1.6-.6.4-1.5.5-2.6.1a9 9 0 0 1-4.6-4.4c-.5-1.2-.4-2.3.1-2.9z" fill="currentColor" stroke="none"/>'),
     telegram: svg('<path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L22.9 4.9c.2-.9-.6-1.7-1.4-1.4z"/><path d="m7.5 14.1 9.8-6.6"/>'),
-    threads: svg('<path d="M16.6 11.1c-.6-2.6-2.4-3.9-4.8-3.9-3 0-4.6 2.2-4.6 4.8 0 2.8 1.8 4.9 4.9 4.9 2.5 0 4.3-1.4 4.3-3.6 0-2.4-2.5-3.1-4.6-3-1.9.1-3 1-3 2.3 0 1.2 1.1 2 2.5 2 2.6 0 3.6-2.4 3.4-5.8"/><path d="M19.5 7.5C18 4.6 15.4 3 12 3 6.8 3 3.5 6.6 3.5 12S6.8 21 12 21c3.6 0 6.2-1.6 7.4-4.4"/>'),
+    threads: svg('<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>'),
     tiktok: svg('<path d="M14 3v11.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M14 3a5 5 0 0 0 5 5"/>'),
     '2gis': svg('<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>'),
     phone: svg('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>'),
@@ -21,7 +21,29 @@
 
   const isUrl = (v) => /^https?:\/\//i.test(v);
   const strip = (v) => v.replace(/^@/, '').trim();
-  const digits = (v) => v.replace(/[^\d]/g, '');
+  // digits in international form: "8 700 …" and "700 …" are Kazakh numbers written locally
+  const digits = (v) => {
+    const d = v.replace(/[^\d]/g, '');
+    if (d.length === 11 && d[0] === '8') return '7' + d.slice(1);
+    if (d.length === 10 && d[0] === '7') return '7' + d;
+    return d;
+  };
+  const okPhone = (v) => { const n = digits(v).length; return n >= 10 && n <= 15; };
+  // accepts "instagram.com/name" pasted without https://
+  const fix = (l) => {
+    const v = (l.value || '').trim();
+    return { ...l, value: !isUrl(v) && l.type !== 'email' && /^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}\/\S/i.test(v) ? 'https://' + v : v };
+  };
+  const check = (l) => {
+    const v = fix(l).value;
+    if (!v) return '';
+    if (l.type === 'phone' && !okPhone(v)) return 'Введите номер полностью, например +7 700 123 45 67';
+    if (l.type === 'whatsapp' && !isUrl(v) && !okPhone(v)) return 'Введите номер полностью или ссылку wa.me';
+    if (l.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Проверьте адрес почты';
+    if ((l.type === 'website' || l.type === 'custom') && !/^(https?:\/\/)?[^\s/]+\.[^\s]{2,}$/i.test(v)) return 'Введите адрес сайта, например brand.kz';
+    if (!isUrl(v) && ['instagram', 'threads', 'tiktok', 'telegram'].includes(l.type) && !/^@?[\w.]+$/.test(v)) return 'Ник пишется латиницей, без пробелов';
+    return '';
+  };
   const lastSeg = (v) => { try { return new URL(v).pathname.split('/').filter(Boolean).pop() || new URL(v).host; } catch { return v; } };
   const at = (v) => '@' + strip(isUrl(v) ? lastSeg(v) : v).replace(/^@/, '');
   const host = (v) => { try { return new URL(isUrl(v) ? v : 'https://' + v).host.replace(/^www\./, ''); } catch { return v; } };
@@ -32,7 +54,7 @@
     telegram: { label: 'Telegram', href: (v) => (isUrl(v) ? v : 'https://t.me/' + strip(v)), show: at },
     threads: { label: 'Threads', href: (v) => (isUrl(v) ? v : 'https://www.threads.net/@' + strip(v)), show: at },
     tiktok: { label: 'TikTok', href: (v) => (isUrl(v) ? v : 'https://www.tiktok.com/@' + strip(v)), show: at },
-    '2gis': { label: '2GIS', href: (v) => (isUrl(v) ? v : 'https://2gis.ru/search/' + encodeURIComponent(v)), show: (v) => (isUrl(v) ? L.map : v) },
+    '2gis': { label: '2GIS', href: (v) => (isUrl(v) ? v : 'https://2gis.kz/search/' + encodeURIComponent(v)), show: (v) => (isUrl(v) ? L.map : v) },
     phone: { label: 'Телефон', href: (v) => 'tel:+' + digits(v), show: (v) => v },
     email: { label: 'Почта', href: (v) => 'mailto:' + v.trim(), show: (v) => v },
     website: { label: 'Сайт', href: (v) => (isUrl(v) ? v : 'https://' + v.trim()), show: host },
@@ -121,6 +143,7 @@
     }
     applyTheme(p.theme);
     const both = p.lang === 'both';
+    app.classList.toggle('has-lang', both);
     const lang = p.lang === 'kk' ? 'kk' : both ? (viewLang === 'kk' || viewLang === 'ru' ? viewLang : (/^kk/i.test(navigator.language) ? 'kk' : 'ru')) : 'ru';
     L = I18N[lang];
     document.documentElement.lang = lang;
@@ -152,7 +175,7 @@
     if (bio) hero.append(anim(el('p', { class: 'bio', text: bio })));
     app.append(hero);
 
-    const links = (p.links || []).filter((l) => TYPES[l.type] && l.value);
+    const links = (p.links || []).map(fix).filter((l) => TYPES[l.type] && l.value && !check(l));
     const vcardUrl = preview ? '#' : 'contact.vcf';
 
     // quick actions
@@ -198,7 +221,7 @@
   }
 
   // ---------- boot ----------
-  window.CardKit = { ICONS, TYPES, I18N };
+  window.CardKit = { ICONS, TYPES, I18N, digits, fix, check, initials };
   if (window.__ADMIN__) return;
   const isPreview = !!window.__PREVIEW__;
   if (isPreview) {

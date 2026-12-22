@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>NFC Визитки</title>
+<title>OnlyTap Визитки</title>
+<link rel="icon" href="../assets/home/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/admin.css">
+<link rel="stylesheet" href="../assets/admin.css?v=2">
 </head>
 <body>
 
 <!-- Login -->
 <div id="login" class="login" hidden>
   <form class="login-card" id="loginForm">
-    <div class="brand-mark big"></div>
-    <h1>NFC Визитки</h1>
+    <img class="logo-mark big" src="../assets/home/logo.svg" alt="">
+    <h1>OnlyTap Визитки</h1>
     <p>Войдите с GitHub-токеном, чтобы управлять визитками</p>
     <input type="password" id="password" placeholder="GitHub-токен (ghp_…)" autocomplete="off" required>
     <button class="btn primary wide" type="submit">Войти</button>
@@ -28,8 +29,9 @@
 <!-- App -->
 <div id="app" hidden>
   <header class="top">
-    <div class="brand"><div class="brand-mark"></div><b>NFC Визитки</b></div>
+    <div class="brand"><img class="logo-mark" src="../assets/home/logo.svg" alt=""><b>OnlyTap</b></div>
     <div class="top-actions">
+      <button class="btn soft" id="previewBtn">Предпросмотр</button>
       <button class="btn ghost" id="settingsBtn">Настройки</button>
       <button class="btn ghost" id="logoutBtn">Выйти</button>
     </div>
@@ -49,7 +51,7 @@
     <!-- Editor -->
     <main class="editor" id="editor">
       <div class="empty-state" id="emptyState">
-        <div class="brand-mark big"></div>
+        <img class="logo-mark big" src="../assets/home/logo.svg" alt="">
         <h2>Создайте первую визитку</h2>
         <p>У каждого клиента своя страница с логотипом, цветами и ссылками.<br>Запишите ссылку на NFC-карту — и готово.</p>
         <button class="btn primary" id="newBtn2">Новый клиент</button>
@@ -113,7 +115,7 @@
 
         <section class="card">
           <h3>Ссылки и контакты</h3>
-          <p class="hint">Порядок меняется перетаскиванием. Можно вставить ник или полную ссылку.</p>
+          <p class="hint">Порядок можно менять. Подойдёт ник или полная ссылка.</p>
           <div id="links" class="links-ed"></div>
           <div class="chips" id="addChips"></div>
         </section>
@@ -142,7 +144,8 @@
 
     <!-- Preview -->
     <aside class="preview">
-      <div class="phone"><div class="notch"></div><iframe id="frame" src="preview.html" title="Предпросмотр"></iframe></div>
+      <button type="button" class="btn soft" id="previewClose">Закрыть</button>
+      <div class="phone"><iframe id="frame" src="preview.html" title="Предпросмотр"></iframe></div>
       <p class="preview-cap">Предпросмотр</p>
     </aside>
   </div>
@@ -165,17 +168,17 @@
     <h3>Настройки</h3>
     <p class="hint">Показывается мелко внизу каждой визитки.</p>
     <label class="lbl" for="s-brand">Ваш бренд</label>
-    <input id="s-brand" placeholder="Tap Cards">
+    <input id="s-brand" placeholder="OnlyTap.kz">
     <label class="lbl" for="s-url">Ваш сайт (необязательно)</label>
-    <input id="s-url" placeholder="tapcards.com">
+    <input id="s-url" placeholder="onlytap.kz">
     <div class="row end gap"><button type="button" class="btn ghost" id="setCancel">Отмена</button><button class="btn primary">Сохранить</button></div>
   </form>
 </dialog>
 
 <div class="toast" id="toast"></div>
 <script>window.__ADMIN__ = true</script>
-<script src="../assets/config.js"></script>
-<script src="../assets/render.js"></script>
-<script src="../assets/admin.js"></script>
+<script src="../assets/config.js?v=2"></script>
+<script src="../assets/render.js?v=2"></script>
+<script src="../assets/admin.js?v=2"></script>
 </body>
 </html>
