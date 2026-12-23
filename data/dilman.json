@@ -1,0 +1,20 @@
+{
+ "slug": "dilman",
+ "name": "Dilman",
+ "title": "",
+ "bio": "",
+ "lang": "ru",
+ "titleKk": "",
+ "bioKk": "",
+ "logo": "",
+ "logoVcard": "",
+ "logoShape": "circle",
+ "theme": {
+  "bg": "#0b1410",
+  "accent": "#2fd98b",
+  "accent2": "#c3f45a"
+ },
+ "links": [],
+ "createdAt": 1798008780955,
+ "updatedAt": 1798008780955
+}
