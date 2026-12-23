@@ -14,7 +14,33 @@
   "accent": "#ff6a3d",
   "accent2": "#ffc83d"
  },
- "links": [],
+ "links": [
+  {
+   "type": "instagram",
+   "value": "Dake",
+   "label": ""
+  },
+  {
+   "type": "whatsapp",
+   "value": "7777777777",
+   "label": ""
+  },
+  {
+   "type": "tiktok",
+   "value": "Ddddakrke",
+   "label": ""
+  },
+  {
+   "type": "2gis",
+   "value": "Chetam",
+   "label": ""
+  },
+  {
+   "type": "email",
+   "value": "Kzkdjdud@gmail.com",
+   "label": ""
+  }
+ ],
  "createdAt": 1798008780955,
- "updatedAt": 1798008911873
+ "updatedAt": 1798008973888
 }
